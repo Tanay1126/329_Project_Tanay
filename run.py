@@ -46,7 +46,9 @@ def main():
           f"{y.mean():.1%} at risk (Fail/Withdrawn), cut-off = {config.CUTOFF_FRACTION:.0%} of course")
 
     print(f"[2/4] {config.N_FOLDS}-fold CV x {args.trials} trials, SMOTE on training folds only")
-    scores = run_cv(X, y, args.trials, args.models)
+    # Overwrites one line per trial so long runs don't look frozen; the per-model summary line replaces it.
+    show = lambda name, t, n: print(f"  {name:<20} trial {t + 1}/{n} ...", end="\r", flush=True)
+    scores = run_cv(X, y, args.trials, args.models, progress=show)
     summary = summarize(scores)
 
     config.RESULTS_DIR.mkdir(exist_ok=True)

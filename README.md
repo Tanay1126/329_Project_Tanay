@@ -10,15 +10,39 @@ over 25 random shuffles, with SMOTE applied to training folds only.
 
 ## How to run
 
+Tested with Python 3.14. Run every command from the repository root (the folder with `run.py`).
+
 ```bash
 pip install -r requirements.txt
-# put the 7 OULAD CSVs from the Kaggle zip into data/raw/
-python run.py --trials 1     # quick check, about 1 minute
-python run.py                # full run: 25 trials x 10 folds x 5 models, about 20 minutes
+# download the OULAD zip from Kaggle (link in report.md) and put its 7 CSVs in data/raw/
+python run.py --trials 1     # quick check, under a minute
+python run.py                # full run: 25 trials x 10 folds x 5 models, about 15 minutes
+python run.py --rebuild      # rebuild data/processed/features.parquet from the raw CSVs
 python demo.py               # predict one random held-out student
 python demo.py --student 28400 --module AAA --presentation 2013J
 python demo.py --report      # demo model on the whole held-out test set
-python -m pytest             # 58 tests; add -m "not slow" to skip the real-data ones
+python -m pytest             # all tests; add -m "not slow" to skip the real-data ones
+```
+
+`run.py` shows a live `trial n/25` counter while each model is cross-validated, so a long run never looks frozen.
+Random Forest is the slowest step (about 7 minutes of the full run).
+
+On Windows, if `python` prints "Python was not found", turn off the `python.exe` and `python3.exe`
+App execution aliases (Settings > Apps > Advanced app settings) or use `py` instead of `python`.
+
+## Project layout
+
+```
+run.py              full pipeline: features -> CV -> results -> demo model
+demo.py             single-student prediction and held-out report
+report.md           project report
+src/                pipeline code (one file per stage, see below)
+tests/              pytest suite (synthetic fixture + checks on the real data)
+notebooks/          exploratory data analysis
+data/raw/           the 7 OULAD CSVs (not in git)
+data/processed/     cached features.parquet (not in git)
+models/             saved demo model (not in git)
+results/            tables, charts and the test log
 ```
 
 ## Pipeline
@@ -94,7 +118,7 @@ age band (ordinal), disability, previous attempts, studied credits, registration
 Full run: 24,601 student-course rows, 46 features, 37.5% at risk, 25 trials x 10 folds.
 
 ```
-Model                        precision            recall                f1           roc_auc
+Model                         precision             recall                 f1            roc_auc
 Random Forest             0.812 ± 0.002      0.741 ± 0.001      0.775 ± 0.001      0.902 ± 0.000
 XGBoost                   0.827 ± 0.002      0.723 ± 0.002      0.772 ± 0.001      0.901 ± 0.000
 Logistic Regression       0.766 ± 0.001      0.754 ± 0.001      0.760 ± 0.001      0.891 ± 0.000
@@ -119,6 +143,14 @@ Naive Bayes 0.843); rerun `python run.py` to refresh it.
 - Limits: students who withdrew before midterm are out of scope; about 1 in 4
   at-risk students still look fine at midterm and are missed (see `demo.py --report`);
   no hyperparameter tuning yet.
+
+## Tests
+
+`python -m pytest` runs 58 tests: a small hand-written fixture checks every feature rule
+(cut-off, label, fill values, no future-data leakage), plus checks on the models, SMOTE placement,
+cross-validation, report output and, when the data is present, the real features and recorded results.
+After a `--trials 1` run, the 2 tests that need all 25 trials are skipped. The last log is in
+`results/test_results.txt`.
 
 ## Bugs fixed
 

@@ -10,12 +10,15 @@ from .models import get_models
 METRICS = {"precision": "precision", "recall": "recall", "f1": "f1", "roc_auc": "roc_auc"}
 
 
-def run_cv(X, y, n_trials, models=None, log=print):
+def run_cv(X, y, n_trials, models=None, log=print, progress=None):
+    """progress(name, trial, n_trials) is called before each trial, e.g. to show a live counter."""
     models = models or list(get_models())
     rows = []
     for name in models:
         t0 = time.time()
         for trial in range(n_trials):
+            if progress:
+                progress(name, trial, n_trials)
             seed = RANDOM_STATE + trial
             pipe = get_models(seed)[name]
             cv = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=seed)

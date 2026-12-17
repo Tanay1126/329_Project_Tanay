@@ -10,11 +10,16 @@ from .evaluate import METRICS
 CELL = 19  # header and row cells share one width so the columns line up
 
 
+def _cell(mean, std):
+    # A 1-trial run has no spread across trials (std is NaN), so show the mean alone.
+    text = f"{mean:.3f}" if np.isnan(std) else f"{mean:.3f} ± {std:.3f}"
+    return text.rjust(CELL)
+
+
 def format_summary(summary):
     lines = [f"{'Model':<20}" + "".join(f"{m:>{CELL}}" for m in METRICS)]
     for model, r in summary.iterrows():
-        lines.append(f"{model:<20}" + "".join(
-            f"{r[f'{m}_mean']:.3f} ± {r[f'{m}_std']:.3f}".rjust(CELL) for m in METRICS))
+        lines.append(f"{model:<20}" + "".join(_cell(r[f"{m}_mean"], r[f"{m}_std"]) for m in METRICS))
     return "\n".join(lines)
 
 
