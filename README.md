@@ -20,7 +20,22 @@ aggregate scores and charts are committed in `results/`.
 
 ## How to run
 
-Tested with Python 3.14. Run every command from the repository root (the folder with `run.py`).
+Requires **Python 3.12 or newer** (the pinned numpy and xgboost versions need it; tested with 3.14).
+Run every command from the repository root (the folder with `run.py`).
+
+**Without downloading anything**, the results of the last full run are already in `results/`
+(tables, charts and `test_results.txt`, the log of the last test run: 58 of 58 passed).
+
+**To reproduce them:**
+
+1. Install the packages: `pip install -r requirements.txt`
+2. Create the folder `data/raw/` (it is not in git), download the OULAD zip from Kaggle (link above),
+   and extract the 7 CSVs directly into `data/raw/`, not into a subfolder.
+3. Run the commands below. `python run.py` must run once before `demo.py`, because it builds the
+   features and saves the demo model.
+
+Without the data, `python -m pytest` still works: 52 tests pass and the 6 that need the real data or
+the saved model are skipped, each with a message saying what to run first.
 
 ```bash
 pip install -r requirements.txt
