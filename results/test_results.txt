@@ -1,18 +1,62 @@
-﻿============================= test session starts =============================
-platform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
-rootdir: C:\Users\tanna\OneDrive\Desktop\W2026-T1\COSC 329\329-Project
-configfile: pytest.ini
-testpaths: tests
-plugins: anyio-4.15.1
-collected 58 items
-
-tests\test_evaluate.py ......                                            [ 10%]
-tests\test_features.py ...................                               [ 43%]
-tests\test_load.py ...                                                   [ 48%]
-tests\test_models.py ...............                                     [ 74%]
-tests\test_real_data.py .....s.s.                                        [ 89%]
-tests\test_report_and_train.py ......                                    [100%]
-
+﻿..........................................................               [100%]
+=================================== PASSES ====================================
 =========================== short test summary info ===========================
-SKIPPED [2] tests\test_real_data.py:75: quick run (1 trial): `python run.py` for the full 25 trials
-======================= 56 passed, 2 skipped in 45.52s ========================
+PASSED tests/test_evaluate.py::test_metrics_are_the_four_required
+PASSED tests/test_evaluate.py::test_run_cv_gives_trials_x_folds_rows
+PASSED tests/test_evaluate.py::test_each_trial_uses_a_different_shuffle
+PASSED tests/test_evaluate.py::test_run_cv_is_reproducible
+PASSED tests/test_evaluate.py::test_summary_is_mean_and_std_of_trial_averages
+PASSED tests/test_evaluate.py::test_summary_sorted_by_roc_auc
+PASSED tests/test_features.py::test_cutoff_is_half_the_course_length
+PASSED tests/test_features.py::test_students_gone_before_cutoff_are_dropped
+PASSED tests/test_features.py::test_one_row_per_student_per_course
+PASSED tests/test_features.py::test_label_fail_and_withdrawn_are_at_risk
+PASSED tests/test_features.py::test_label_and_ids_are_not_features
+PASSED tests/test_features.py::test_clicks_after_cutoff_are_ignored
+PASSED tests/test_features.py::test_click_on_the_cutoff_day_is_kept
+PASSED tests/test_features.py::test_vle_timing_features
+PASSED tests/test_features.py::test_clicks_by_activity_type
+PASSED tests/test_features.py::test_no_activity_is_filled_as_zero_activity
+PASSED tests/test_features.py::test_assessment_features_for_engaged_student
+PASSED tests/test_features.py::test_assessment_features_for_struggling_student
+PASSED tests/test_features.py::test_submission_after_cutoff_is_not_counted
+PASSED tests/test_features.py::test_exam_is_never_used
+PASSED tests/test_features.py::test_no_future_data_leaks_into_features
+PASSED tests/test_features.py::test_demographic_encoding
+PASSED tests/test_features.py::test_imd_band_typo_and_missing_values
+PASSED tests/test_features.py::test_feature_matrix_is_numeric_and_complete
+PASSED tests/test_features.py::test_weighted_score_when_all_weights_are_zero
+PASSED tests/test_load.py::test_all_seven_tables_load
+PASSED tests/test_load.py::test_student_vle_uses_compact_types
+PASSED tests/test_load.py::test_missing_files_give_a_helpful_error
+PASSED tests/test_models.py::test_all_five_required_classifiers_exist
+PASSED tests/test_models.py::test_pipeline_order_is_scale_smote_classifier[Linear SVM]
+PASSED tests/test_models.py::test_pipeline_order_is_scale_smote_classifier[Logistic Regression]
+PASSED tests/test_models.py::test_pipeline_order_is_scale_smote_classifier[Naive Bayes]
+PASSED tests/test_models.py::test_pipeline_order_is_scale_smote_classifier[Random Forest]
+PASSED tests/test_models.py::test_pipeline_order_is_scale_smote_classifier[XGBoost]
+PASSED tests/test_models.py::test_seed_is_passed_to_smote_and_classifier
+PASSED tests/test_models.py::test_each_model_learns_a_toy_problem[Linear SVM]
+PASSED tests/test_models.py::test_each_model_learns_a_toy_problem[Logistic Regression]
+PASSED tests/test_models.py::test_each_model_learns_a_toy_problem[Naive Bayes]
+PASSED tests/test_models.py::test_each_model_learns_a_toy_problem[Random Forest]
+PASSED tests/test_models.py::test_each_model_learns_a_toy_problem[XGBoost]
+PASSED tests/test_models.py::test_smote_runs_on_training_folds_only
+PASSED tests/test_models.py::test_smote_balances_the_training_data
+PASSED tests/test_models.py::test_smote_is_skipped_at_prediction_time
+PASSED tests/test_real_data.py::test_dataset_size_and_class_balance
+PASSED tests/test_real_data.py::test_real_features_are_clean
+PASSED tests/test_real_data.py::test_cutoff_respected_on_real_data
+PASSED tests/test_real_data.py::test_features_rebuild_identically_from_raw_csvs
+PASSED tests/test_real_data.py::test_random_forest_reproduces_heldout_auc
+PASSED tests/test_real_data.py::test_recorded_cv_covers_25_trials_x_10_folds_x_5_models
+PASSED tests/test_real_data.py::test_recorded_results_meet_success_criteria
+PASSED tests/test_real_data.py::test_recorded_results_are_stable_across_trials
+PASSED tests/test_real_data.py::test_shipped_demo_model_loads
+PASSED tests/test_report_and_train.py::test_summary_table_lists_every_model_and_metric
+PASSED tests/test_report_and_train.py::test_summary_table_columns_line_up
+PASSED tests/test_report_and_train.py::test_charts_are_written
+PASSED tests/test_report_and_train.py::test_demo_model_is_saved_and_reloads
+PASSED tests/test_report_and_train.py::test_demo_test_set_is_a_held_out_20_percent
+PASSED tests/test_report_and_train.py::test_demo_medians_come_from_passing_training_students
+58 passed in 23.29s
