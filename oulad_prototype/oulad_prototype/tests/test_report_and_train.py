@@ -25,7 +25,6 @@ def test_summary_table_lists_every_model_and_metric(summary):
     assert lines[1].startswith("Random Forest") and "0.805 ± 0.007" in lines[1]
 
 
-@pytest.mark.xfail(strict=True, reason="BUG-2: row cells are 19 characters wide, header cells 18")
 def test_summary_table_columns_line_up(summary):
     lines = format_summary(summary).splitlines()
     assert len({len(line) for line in lines}) == 1

@@ -7,11 +7,14 @@ import numpy as np
 from .evaluate import METRICS
 
 
+CELL = 19  # header and row cells share one width so the columns line up
+
+
 def format_summary(summary):
-    lines = [f"{'Model':<20}" + "".join(f"{m:>18}" for m in METRICS)]
+    lines = [f"{'Model':<20}" + "".join(f"{m:>{CELL}}" for m in METRICS)]
     for model, r in summary.iterrows():
         lines.append(f"{model:<20}" + "".join(
-            f"{r[f'{m}_mean']:>11.3f} ± {r[f'{m}_std']:.3f}" for m in METRICS))
+            f"{r[f'{m}_mean']:.3f} ± {r[f'{m}_std']:.3f}".rjust(CELL) for m in METRICS))
     return "\n".join(lines)
 
 

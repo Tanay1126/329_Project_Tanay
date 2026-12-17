@@ -18,6 +18,7 @@ python run.py                # full run: 25 trials x 10 folds x 5 models, about 
 python demo.py               # predict one random held-out student
 python demo.py --student 28400 --module AAA --presentation 2013J
 python demo.py --report      # demo model on the whole held-out test set
+python -m pytest             # 58 tests; add -m "not slow" to skip the real-data ones
 ```
 
 ## Pipeline
@@ -106,7 +107,11 @@ Tree ensembles do best; Naive Bayes is weakest because many features are correla
 
 Outputs: `results/cv_summary.txt`, `results/cv_summary.csv`,
 `results/cv_fold_scores.csv` (every fold), `results/cv_summary.png`,
-`results/feature_importance.png`.
+`results/feature_importance.png`, `results/test_results.txt`.
+
+The table above was recorded before the weighted-score fix (see "Bugs fixed"). A 1-trial check after the fix
+gives nearly the same tree-model scores and slightly better linear ones (Logistic Regression ROC-AUC 0.895,
+Naive Bayes 0.843); rerun `python run.py` to refresh it.
 
 ## What works and what doesn't (for the demo)
 
@@ -114,3 +119,9 @@ Outputs: `results/cv_summary.txt`, `results/cv_summary.csv`,
 - Limits: students who withdrew before midterm are out of scope; about 1 in 4
   at-risk students still look fine at midterm and are missed (see `demo.py --report`);
   no hyperparameter tuning yet.
+
+## Bugs fixed
+
+- Weighted assessment score was 0 when every assessment before the cut-off had weight 0; it now falls back to the mean score.
+- The summary table's header and rows now line up.
+- `requirements.txt` pins versions so the saved demo model always loads.

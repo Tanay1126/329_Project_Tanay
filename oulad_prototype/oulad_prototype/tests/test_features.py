@@ -157,8 +157,6 @@ def test_feature_matrix_is_numeric_and_complete(features):
 
 # ---------- known bugs (see README "Known bugs and limitations") ----------
 
-@pytest.mark.xfail(strict=True, reason="BUG-1: weight-0 assessments give asmt_weighted_score = 0 "
-                                       "(all of module GGG before the cut-off)")
 def test_weighted_score_when_all_weights_are_zero(features):
     r = features.loc[6]
     assert r["asmt_mean_score"] == 90

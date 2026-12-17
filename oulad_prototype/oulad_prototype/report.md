@@ -58,12 +58,17 @@ and ROC-AUC.
 Random Forest performed best overall. XGBoost was close, while Naive Bayes had high recall but many false
 positives.
 
+These are the 25-trial results recorded before the weighted-score fix (BUG-1 below). A 1-trial check after
+the fix gives almost the same tree-model scores (Random Forest F1 0.776, ROC-AUC 0.901; XGBoost ROC-AUC
+0.902) and slightly better linear models (Logistic Regression ROC-AUC 0.895, Naive Bayes 0.843). A full
+`python run.py` will refresh this table.
+
 A Random Forest demo model was trained on 80% of the data and tested on 4,921 unseen students:
 
-- Accuracy: 0.840
+- Accuracy: 0.842
 - ROC-AUC: 0.898
-- Precision: 0.813
-- Recall: 0.743
+- Precision: 0.818
+- Recall: 0.744
 
 The most important features were assessment submission rate, recent VLE activity, missed assessments,
 and assessment scores.
@@ -72,7 +77,8 @@ and assessment scores.
 
 ## 4. Testing
 
-The test suite contains 56 tests: 53 passed and 3 are expected failures for known bugs.
+The test suite contains 58 tests: 56 pass. The other 2 check the full 25-trial results and are
+skipped after a quick `--trials 1` run.
 
 Tests verify data loading, halfway cut-offs, demographic encoding, feature completeness, prevention of
 future-data leakage, model pipelines, reproducibility, cross-validation, real-data results, and demo
@@ -101,15 +107,13 @@ summarised metrics are between 0.000 and 0.002.
 - Compare model performance for demographic groups and audit fairness before real use.
 - Add weekly activity trends and per-student explanations.
 
-One known data issue gives a weighted score of zero when every assessment weight is zero. It mainly
-affects linear models and is documented in the test suite.
+## 7. Bugs fixed
 
-## 7. Known bugs
-
-- `src/features.py`: incorrect weighted score for courses where all assessment weights are zero.
-- `src/report.py`: summary table columns can be misaligned.
-- `requirements.txt`: package versions are not pinned, so the saved demo model may not load with every
-  scikit-learn version.
+- `src/features.py`: when every assessment before the cut-off has weight 0, the weighted score was 0; it
+  now falls back to the student's mean score. This mainly helped the linear models.
+- `src/report.py`: header and row cells of the summary table now share one width, so columns line up.
+- `requirements.txt`: package versions are pinned, so the saved demo model loads with the same
+  scikit-learn version it was trained with.
 
 ## 8. Privacy
 

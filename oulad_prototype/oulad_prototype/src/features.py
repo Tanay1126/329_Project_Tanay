@@ -91,7 +91,8 @@ def _assessment_features(d, cut):
         "asmt_n_submitted": g.size(),
         "asmt_mean_score": g["score"].mean(),
         "asmt_min_score": g["score"].min(),
-        "asmt_weighted_score": g["weighted"].sum() / g["weight"].sum().replace(0, np.nan),
+        # All weights 0 (e.g. only weight-0 CMAs before the cut-off): fall back to the plain mean.
+        "asmt_weighted_score": (g["weighted"].sum() / g["weight"].sum().replace(0, np.nan)).fillna(g["score"].mean()),
         "asmt_mean_days_late": g["days_late"].mean(),
         "asmt_n_fail": g["score"].apply(lambda s: (s < 40).sum()),
         "asmt_n_banked": g["is_banked"].sum(),

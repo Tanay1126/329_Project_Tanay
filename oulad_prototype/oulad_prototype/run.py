@@ -53,7 +53,7 @@ def main():
     scores.to_csv(config.RESULTS_DIR / "cv_fold_scores.csv", index=False)
     summary.to_csv(config.RESULTS_DIR / "cv_summary.csv")
     table = format_summary(summary)
-    (config.RESULTS_DIR / "cv_summary.txt").write_text(table + "\n")
+    (config.RESULTS_DIR / "cv_summary.txt").write_text(table + "\n", encoding="utf-8")
     plot_summary(summary, config.RESULTS_DIR / "cv_summary.png")
     print("[3/4] Results (mean ± std over trials)\n" + table)
 
