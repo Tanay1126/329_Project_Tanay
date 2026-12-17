@@ -70,7 +70,7 @@ Each step is one file in `src/`; `python run.py` runs steps 1 to 6 in order.
 Cross-validation, 25 trials x 10 folds, mean ± standard deviation over the 25 trial averages:
 
 | Model | Precision | Recall | F1 | ROC-AUC |
-|---|---:|---:|---:|---:|
+
 | Random Forest | 0.812 ± 0.002 | 0.741 ± 0.001 | **0.775 ± 0.001** | **0.902 ± 0.000** |
 | XGBoost | **0.828 ± 0.002** | 0.723 ± 0.002 | 0.772 ± 0.001 | 0.901 ± 0.000 |
 | Logistic Regression | 0.771 ± 0.001 | **0.763 ± 0.001** | 0.767 ± 0.001 | 0.895 ± 0.000 |
@@ -82,7 +82,7 @@ Cross-validation, 25 trials x 10 folds, mean ± standard deviation over the 25 t
 The demo Random Forest, trained on 80% and tested on 4,921 students it never saw:
 
 | | Precision | Recall | F1 | Accuracy | ROC-AUC |
-|---|---:|---:|---:|---:|---:|
+
 | At risk | 0.818 | 0.744 | 0.779 | 0.842 | 0.898 |
 
 It caught 1,372 of the 1,843 at-risk students, missed 471, and raised 306 false alarms.
@@ -211,13 +211,6 @@ ones who still look engaged at midterm: they submitted on time and kept clicking
 or dropped out later. Nothing in the first half of the course separates them from passing students, so
 better models alone will not find them; it needs later data or different information.
 
-**Something unusual:** the standard deviations are tiny (at most 0.002). This is not a mistake: each
-one is taken over 25 averages of 10 folds on 24,601 rows, so it measures how much the *shuffle*
-matters, which is very little. Individual folds vary much more: Random Forest F1 ranges from 0.749 to
-0.803 across the 250 folds (all folds are in `results/cv_fold_scores.csv`).
-Also, fixing BUG-1 (weighted score 0 for weight-0 assessments) changed the linear models more than
-the trees: a tree can isolate the affected module with a split, while a linear model reads a score of
-0 as "failing" for every student in it.
 
 **Effect of the design choices.** Dropping students who had already withdrawn makes the task harder
 but honest; keeping them would raise every score while predicting something already known. SMOTE

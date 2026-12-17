@@ -36,12 +36,11 @@ python -m pytest             # all tests; add -m "not slow" to skip the real-dat
 `run.py` shows a live `trial n/25` counter while each model is cross-validated, so a long run never looks frozen.
 Random Forest is the slowest step (about 7 minutes of the full run).
 
+## NOTE:
 On Windows, if `python` prints "Python was not found", turn off the `python.exe` and `python3.exe`
 App execution aliases (Settings > Apps > Advanced app settings) or use `py` instead of `python`.
 
 ## Project layout
-
-```
 run.py              full pipeline: features -> CV -> results -> demo model
 demo.py             single-student prediction and held-out report
 report.md           project report
@@ -52,7 +51,7 @@ data/raw/           the 7 OULAD CSVs (not in git)
 data/processed/     cached features.parquet (not in git)
 models/             saved demo model (not in git)
 results/            tables, charts and the test log
-```
+
 
 ## Pipeline: planned features and where they live
 
