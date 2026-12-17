@@ -189,3 +189,9 @@ table and charts, and the single-student demo (`demo.py`).
 - `demo.py --student` without `--module`/`--presentation` picks the first matching enrolment if the student
   took more than one course.
 - Students who withdrew before the halfway point are out of scope by design.
+
+## AI Usage
+
+- Claude: Used for refactoring, Used for bug testing and making a test suite, Ensure program doesnt malfunction or fail. Agentic coding was utilized to underline, highlight and understand parts of code that could be improved or edited. Also used to make code and documentation look cleaner and more efficient.
+- CoPilot: Was used for code identification, certain sections were generated but only for reference not full usage.
+
