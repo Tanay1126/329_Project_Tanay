@@ -1,6 +1,0 @@
-Model                        precision            recall                f1           roc_auc
-XGBoost                   0.829 ± nan      0.724 ± nan      0.773 ± nan      0.902 ± nan
-Random Forest             0.814 ± nan      0.742 ± nan      0.776 ± nan      0.902 ± nan
-Logistic Regression       0.766 ± nan      0.755 ± nan      0.760 ± nan      0.891 ± nan
-Linear SVM                0.776 ± nan      0.743 ± nan      0.759 ± nan      0.890 ± nan
-Naive Bayes               0.654 ± nan      0.760 ± nan      0.703 ± nan      0.837 ± nan
