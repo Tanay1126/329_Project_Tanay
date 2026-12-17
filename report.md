@@ -26,7 +26,7 @@ Each step is one file in `src/`; `python run.py` runs steps 1 to 6 in order.
 1. **Load the data** (`src/load.py`). Read the 7 OULAD CSV files. The click table (`studentVle.csv`)
    has 10.6 million rows and is about 450 MB, so only the needed columns are read, with compact types.
 2. **Set the halfway cut-off** (`src/features.py`). For each course presentation, the cut-off day is
-   half the course length (day 117 to 135). Any row dated after the cut-off is ignored, so the model
+   half the course length (day 117 to 134). Any row dated after the cut-off is ignored, so the model
    only sees what an instructor would know at midterm.
 3. **Remove students already gone.** Students who unregistered on or before the cut-off are dropped:
    their outcome ("Withdrawn") is already known, and keeping them would make the task artificially
@@ -70,7 +70,7 @@ Each step is one file in `src/`; `python run.py` runs steps 1 to 6 in order.
 Cross-validation, 25 trials x 10 folds, mean ± standard deviation over the 25 trial averages:
 
 | Model | Precision | Recall | F1 | ROC-AUC |
-
+|---|---:|---:|---:|---:|
 | Random Forest | 0.812 ± 0.002 | 0.741 ± 0.001 | **0.775 ± 0.001** | **0.902 ± 0.000** |
 | XGBoost | **0.828 ± 0.002** | 0.723 ± 0.002 | 0.772 ± 0.001 | 0.901 ± 0.000 |
 | Logistic Regression | 0.771 ± 0.001 | **0.763 ± 0.001** | 0.767 ± 0.001 | 0.895 ± 0.000 |
@@ -82,7 +82,7 @@ Cross-validation, 25 trials x 10 folds, mean ± standard deviation over the 25 t
 The demo Random Forest, trained on 80% and tested on 4,921 students it never saw:
 
 | | Precision | Recall | F1 | Accuracy | ROC-AUC |
-
+|---|---:|---:|---:|---:|---:|
 | At risk | 0.818 | 0.744 | 0.779 | 0.842 | 0.898 |
 
 It caught 1,372 of the 1,843 at-risk students, missed 471, and raised 306 false alarms.
@@ -210,7 +210,6 @@ model whose recall is higher than its precision.
 ones who still look engaged at midterm: they submitted on time and kept clicking, then failed the exam
 or dropped out later. Nothing in the first half of the course separates them from passing students, so
 better models alone will not find them; it needs later data or different information.
-
 
 **Effect of the design choices.** Dropping students who had already withdrawn makes the task harder
 but honest; keeping them would raise every score while predicting something already known. SMOTE

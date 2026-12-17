@@ -28,7 +28,7 @@ python run.py --trials 1     # quick check, under a minute
 python run.py                # full run: 25 trials x 10 folds x 5 models, about 15 minutes
 python run.py --rebuild      # rebuild data/processed/features.parquet from the raw CSVs
 python demo.py               # predict one random held-out student
-python demo.py --student 28400 --module AAA --presentation 2013J
+python demo.py --student 544091 --module DDD --presentation 2013B
 python demo.py --report      # demo model on the whole held-out test set
 python -m pytest             # all tests; add -m "not slow" to skip the real-data ones
 ```
@@ -41,6 +41,8 @@ On Windows, if `python` prints "Python was not found", turn off the `python.exe`
 App execution aliases (Settings > Apps > Advanced app settings) or use `py` instead of `python`.
 
 ## Project layout
+
+```
 run.py              full pipeline: features -> CV -> results -> demo model
 demo.py             single-student prediction and held-out report
 report.md           project report
@@ -51,6 +53,7 @@ data/raw/           the 7 OULAD CSVs (not in git)
 data/processed/     cached features.parquet (not in git)
 models/             saved demo model (not in git)
 results/            tables, charts and the test log
+```
 
 
 ## Pipeline: planned features and where they live
@@ -84,7 +87,7 @@ Settings (cut-off fraction, number of trials, seeds) live in `src/config.py`.
 
 **Label.** `at_risk = 1` if final result is Fail or Withdrawn, else 0.
 
-**Cut-off.** Day `module_presentation_length / 2` (about day 120 to 135). Only
+**Cut-off.** Day `module_presentation_length / 2` (day 117 to 134). Only
 rows dated on or before it are used. This simulates a midterm check.
 
 **Engagement (VLE).** total clicks, active days, clicks per active day, clicks
